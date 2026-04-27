@@ -1,0 +1,197 @@
+/* ─── VARIABLES ─── */
+:root {
+  --bg-color: #050505;
+  --surface: #111111;
+  --border-color: #333333;
+  --accent: #00ff41; /* Classic Matrix/Terminal Green */
+  --accent-soft: rgba(0, 255, 65, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --font-main: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* ─── SCANLINE EFFECT ─── */
+body::before {
+  content: " ";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  height: 100vh;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── HEADER / SEARCH ─── */
+.topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.search-wrap {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-icon {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  padding: 12px;
+  outline: none;
+}
+
+.search-btn {
+  background: var(--accent);
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+  color: black;
+  transition: opacity 0.2s;
+}
+
+.search-btn:hover {
+  opacity: 0.8;
+}
+
+/* ─── GRID LAYOUT ─── */
+.grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-label {
+  background: var(--border-color);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 4px 8px;
+  width: fit-content;
+}
+
+/* ─── PANELS ─── */
+.panel-history {
+  padding: 1rem;
+}
+
+.history {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.history-item {
+  font-family: var(--font-mono);
+  padding: 10px;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.history-item:hover {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+.panel-weather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-state {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  filter: grayscale(1);
+}
+
+/* ─── CORNER ACCENTS (Industrial Feel) ─── */
+.panel::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 10px; height: 10px;
+  border-top: 2px solid var(--border-color);
+  border-right: 2px solid var(--border-color);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 1fr;
+  }
+  .topbar {
+    align-items: center;
+    text-align: center;
+  }
+}
